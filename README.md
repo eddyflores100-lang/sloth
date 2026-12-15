@@ -20,6 +20,20 @@ SLOTH NIGHT SHIFT — starting. Everything will be on the receipt.
   self-verify: PASS
 ```
 
+## Try it with files you can afford to move
+
+Start with a disposable directory containing two sample files, not your Downloads folder. Leave the optional mailbox credentials unset on this first run. After installing the dependency from [Run it](#run-it), point SLOTH at the disposable directory:
+
+```bash
+sandbox=$(mktemp -d)
+printf 'test\n' > "$sandbox/sample.txt"
+python bin/sloth night --dir "$sandbox"
+```
+
+Review the resulting receipt before trying another folder. A valid signature checks the integrity of the receipt; it does not guarantee that every action was correct or that the agent observed everything. This is an inspectable local tool, not a promise that unattended use is risk-free.
+
+If signed receipts make this useful to you, star the repository or [share a reproducible issue](https://github.com/eddyflores100-lang/sloth/issues).
+
 ## Why a receipt?
 
 Because "trust me, it's fine" is not a security model for autonomous agents.
